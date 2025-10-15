@@ -1,0 +1,630 @@
+/* CSS Variables for Theme Colors */
+:root {
+    --color-dark: #111;
+    --color-medium: #2b2b2b;
+    --color-earth: #c99a6b;
+    --color-red: #8b2f2f;
+    --color-gold: #d4af37;
+    --color-white: #ffffff;
+    --color-overlay: rgba(0, 0, 0, 0.8);
+
+    /* Timeline Durations - Easy to modify */
+    --word-delay: 0.22s;
+    --ambient-duration: 30s;
+    --photo-montage-duration: 30s;
+    --photo-duration: 6s;
+    --video-sequence-count: 3;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', 'Georgia', serif;
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Ethics Notice */
+.ethics-notice {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: var(--color-overlay);
+    color: var(--color-earth);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    z-index: 1000;
+    max-width: 300px;
+    text-align: center;
+}
+
+/* Container */
+.container {
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Hero Section */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)),
+        url('images/sad-background-1.jpg') center/cover no-repeat,
+        linear-gradient(135deg, var(--color-dark) 0%, var(--color-medium) 100%);
+    padding: 2rem;
+    text-align: center;
+}
+
+.typed-text-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.text-line {
+    font-size: clamp(2rem, 5vw, 4rem);
+    margin: 2rem 0;
+    min-height: 1.2em;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    font-family: 'Times New Roman', serif;
+    color: var(--color-earth);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.word {
+    opacity: 0;
+    display: inline-block;
+    margin-right: 0.3em;
+    animation: wordAppear 0.5s ease-out forwards;
+}
+
+.word.glow {
+    animation: wordGlow 1s ease-out;
+}
+
+@keyframes wordAppear {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes wordGlow {
+
+    0%,
+    100% {
+        text-shadow: none;
+    }
+
+    50% {
+        text-shadow: 0 0 20px var(--color-gold), 0 0 30px var(--color-gold);
+        color: var(--color-gold);
+    }
+}
+
+.callout-text {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: var(--color-earth);
+    margin-top: 3rem;
+    font-style: italic;
+    animation: fadeIn 2s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Video Overlay */
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--color-overlay);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 2rem;
+    background: var(--color-medium);
+    border-radius: 12px;
+    border: 2px solid var(--color-earth);
+}
+
+.overlay-content h2 {
+    color: var(--color-earth);
+    margin-bottom: 2rem;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+}
+
+.play-button {
+    background: var(--color-gold);
+    border: none;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    margin: 0 auto 1rem;
+    transition: all 0.3s ease;
+}
+
+.play-button:hover,
+.play-button:focus {
+    background: var(--color-earth);
+    transform: scale(1.1);
+    outline: 2px solid var(--color-gold);
+}
+
+.play-icon {
+    font-size: 2rem;
+    color: var(--color-dark);
+    margin-left: 4px;
+}
+
+.video-note {
+    color: var(--color-earth);
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Memorial Video Section */
+.memorial-video-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)),
+        url('images/sad-background-2.jpg') center/cover no-repeat,
+        var(--color-dark);
+    padding: 2rem;
+}
+
+.memorial-video-container {
+    text-align: center;
+    max-width: 90%;
+    width: 100%;
+}
+
+.memorial-video {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    border-radius: 12px;
+    border: 3px solid var(--color-gold);
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+    background: var(--color-medium);
+}
+
+.memorial-video:focus {
+    outline: 3px solid var(--color-earth);
+    outline-offset: 4px;
+}
+
+/* Photo Montage */
+.photo-montage {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)),
+        url('images/sad-background-3.jpg') center/cover no-repeat,
+        var(--color-dark);
+}
+
+.photo-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+.montage-photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+    animation: kenBurns 6s ease-in-out;
+}
+
+.montage-photo.active {
+    opacity: 1;
+}
+
+@keyframes kenBurns {
+    0% {
+        transform: scale(1) translate(0, 0);
+    }
+
+    100% {
+        transform: scale(1.1) translate(-2%, -2%);
+    }
+}
+
+.caption-overlay {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+}
+
+.montage-caption {
+    background: var(--color-overlay);
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--color-gold);
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    border: 1px solid var(--color-earth);
+}
+
+.montage-caption.active {
+    opacity: 1;
+}
+
+/* Raila Life Tribute Section */
+.raila-tribute-section {
+    min-height: 100vh;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.raila-tribute-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(199, 154, 107, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.tribute-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+    z-index: 2;
+}
+
+.tribute-header h2 {
+    color: var(--color-gold);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin-bottom: 1rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(45deg, var(--color-gold), #f4d03f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.tribute-header p {
+    color: var(--color-earth);
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.tribute-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.tribute-timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.tribute-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--color-gold), var(--color-earth), var(--color-red));
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 3rem;
+    opacity: 0;
+    transform: translateX(30px);
+    transition: all 0.8s ease;
+}
+
+.timeline-item.fade-in {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.year-badge {
+    position: absolute;
+    left: -2.5rem;
+    top: 0;
+    background: linear-gradient(45deg, var(--color-gold), #f4d03f);
+    color: var(--color-dark);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    border: 2px solid var(--color-white);
+}
+
+.timeline-content {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+}
+
+.timeline-content h3 {
+    color: var(--color-gold);
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.timeline-content p {
+    color: var(--color-white);
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    line-height: 1.7;
+    text-align: justify;
+    opacity: 0.9;
+}
+
+.final-item .timeline-content {
+    background: linear-gradient(135deg, rgba(139, 47, 47, 0.2), rgba(212, 175, 55, 0.1));
+    border-color: var(--color-red);
+}
+
+.final-item .year-badge {
+    background: linear-gradient(45deg, var(--color-red), #e74c3c);
+    color: var(--color-white);
+}
+
+/* Animation for timeline items */
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive Design for Tribute Section */
+@media (max-width: 768px) {
+    .raila-tribute-section {
+        padding: 2rem 1rem;
+    }
+    
+    .tribute-timeline {
+        padding-left: 1rem;
+    }
+    
+    .timeline-item {
+        padding-left: 2rem;
+    }
+    
+    .year-badge {
+        left: -1.5rem;
+        padding: 0.3rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    .timeline-content {
+        padding: 1.5rem;
+    }
+    
+    .timeline-content p {
+        text-align: left;
+    }
+}
+
+/* Closing Card */
+.closing-card {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-red) 100%);
+}
+
+.flag-motif {
+    width: 100px;
+    height: 60px;
+    background: linear-gradient(to bottom, #000 33%, #ff0000 33%, #ff0000 66%, #00ff00 66%);
+    border: 2px solid var(--color-gold);
+    margin-bottom: 2rem;
+    border-radius: 4px;
+}
+
+.closing-text {
+    max-width: 600px;
+    margin-bottom: 3rem;
+}
+
+.closing-text p {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--color-earth);
+    margin: 1rem 0;
+}
+
+.closing-text h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--color-gold);
+    margin: 2rem 0;
+    font-weight: bold;
+}
+
+.download-btn {
+    background: var(--color-gold);
+    color: var(--color-dark);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.download-btn:hover,
+.download-btn:focus {
+    background: var(--color-earth);
+    transform: translateY(-2px);
+    outline: 2px solid var(--color-gold);
+}
+
+/* Skip Navigation */
+.skip-nav {
+    position: fixed;
+    top: 60px;
+    right: 10px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.skip-btn {
+    background: var(--color-overlay);
+    color: var(--color-earth);
+    border: 1px solid var(--color-earth);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.skip-btn:hover,
+.skip-btn:focus {
+    opacity: 1;
+    outline: 2px solid var(--color-gold);
+}
+
+/* No JavaScript Fallback */
+.no-js-fallback {
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.no-js-fallback h1 {
+    color: var(--color-gold);
+    margin-bottom: 2rem;
+}
+
+.no-js-fallback p {
+    font-size: 1.2rem;
+    margin: 1rem 0;
+    color: var(--color-earth);
+}
+
+.static-photos {
+    margin: 2rem 0;
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+    .ethics-notice {
+        font-size: 0.9rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-section {
+        padding: 4rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .ethics-notice {
+        position: relative;
+        margin: 1rem;
+        font-size: 0.7rem;
+    }
+
+    .skip-nav {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin: 1rem;
+        flex-direction: row;
+        justify-content: center;
+    }
+}

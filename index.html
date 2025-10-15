@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memorial Tribute - Raila Amolo Odinga</title>
+    <meta name="description" content="A respectful tribute celebrating legacy and civic service">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Preload typing sound for better performance -->
+    <link rel="preload" href="audio/typing-sound.mp3" as="audio">
+</head>
+
+<body>
+    <!-- Accessibility and Ethics Notice -->
+    <div class="ethics-notice" aria-label="Ethics notice">
+        This tribute celebrates legacy and civic service. Please respect family and community sentiments.
+    </div>
+
+    <!-- Main Container -->
+    <main class="container" role="main">
+        <!-- Hero Section with Typed Text -->
+        <section class="hero-section" id="hero" aria-live="polite">
+            <div class="typed-text-container">
+                
+                <div class="text-line" id="line1" data-text="On October 15 2025, we lost a giant"></div>
+                <div class="text-line" id="line2" data-text="A voice for the voiceless"></div>
+                <div class="text-line" id="line3" data-text="His legacy lives on"></div>
+            </div>
+            <div class="callout-text" id="callout" style="display: none;">Remembering Raila Amolo Odinga</div>
+        </section>
+
+        <!-- Video Overlay for Autoplay Restrictions -->
+        <div class="video-overlay" id="videoOverlay" style="display: none;" role="dialog" aria-modal="true">
+            <div class="overlay-content">
+                <h2>Tap to continue — Memorial Video</h2>
+                <button class="play-button" id="playButton" aria-label="Start memorial video">
+                    <span class="play-icon">▶</span>
+                </button>
+                <p class="video-note">Video with audio will play</p>
+            </div>
+        </div>
+
+        <!-- Memorial Video Section -->
+        <section class="memorial-video-section" id="memorialVideoSection" style="display: none;">
+            <div class="memorial-video-container">
+                <video class="memorial-video" id="memorialVideo" controls>
+                    <source src="videos/LIFE AND TIMES OF RAILA ODINGA - Citizen TV Kenya (720p, h264).mp4"
+                        type="video/mp4">
+                    <source src="videos/memorial-video.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+
+        <!-- Photo Montage Section -->
+        <section class="photo-montage" id="photoMontage" style="display: none;">
+            <div class="photo-container" id="photoContainer">
+                <!-- Photos will be loaded dynamically -->
+            </div>
+            <div class="caption-overlay">
+                <p class="montage-caption" id="montageCaption"></p>
+            </div>
+        </section>
+
+        <!-- Raila Life Tribute Section -->
+        <section class="raila-tribute-section" id="railaTributeSection" style="display: none;">
+            <div class="tribute-header">
+                <h2>The Life of a Legend</h2>
+                <p>Raila Amolo Odinga: A Journey of Courage, Democracy, and Hope</p>
+            </div>
+            <div class="tribute-content">
+                <div class="tribute-timeline">
+                    <div class="timeline-item fade-in" data-year="1945">
+                        <div class="year-badge">1945</div>
+                        <div class="timeline-content">
+                            <h3>Born to Lead</h3>
+                            <p>Raila Amolo Odinga was born on January 7, 1945, in Maseno, Kisumu County, Kenya, to
+                                Jaramogi Oginga Odinga (Kenya's first Vice President) and Mary Juma Odinga. From birth,
+                                he was destined for greatness.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item fade-in" data-year="1960s">
+                        <div class="year-badge">1960s</div>
+                        <div class="timeline-content">
+                            <h3>Education & Engineering</h3>
+                            <p>He studied in Kenya early on, then went abroad to East Germany in the 1960s, where he
+                                trained in engineering. This international exposure shaped his worldview and commitment
+                                to progress.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item fade-in" data-year="1970s">
+                        <div class="year-badge">1970s-80s</div>
+                        <div class="timeline-content">
+                            <h3>Voice Against Oppression</h3>
+                            <p>On return, he worked in academia and business, but his passion was politics. During the
+                                1970s and '80s he emerged as a strong voice against the one-party rule of President
+                                Daniel arap Moi.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item fade-in" data-year="1982">
+                        <div class="year-badge">1982</div>
+                        <div class="timeline-content">
+                            <h3>Sacrifice for Democracy</h3>
+                            <p>He was detained without trial in 1982 for alleged involvement in a failed coup, spent
+                                years in detention or under restriction, went into exile briefly, then rejoined politics
+                                when multiparty democracy began gaining ground in Kenya.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item fade-in" data-year="2000s">
+                        <div class="year-badge">2000s</div>
+                        <div class="timeline-content">
+                            <h3>Democratic Champion</h3>
+                            <p>Over the years he founded and led major opposition movements, including the Orange
+                                Democratic Movement (ODM), and ran for president five times. He was also a key force
+                                behind the drafting and adoption of Kenya's new constitution in 2010.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item fade-in" data-year="2008">
+                        <div class="year-badge">2008-2013</div>
+                        <div class="timeline-content">
+                            <h3>Prime Minister</h3>
+                            <p>He served as Prime Minister from 2008 to 2013 under a coalition government formed after
+                                the disputed 2007 election, bringing stability and unity to a divided nation.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item fade-in final-item" data-year="2025">
+                        <div class="year-badge">2025</div>
+                        <div class="timeline-content">
+                            <h3>A Legacy Eternal</h3>
+                            <p>On October 15, 2025, at the age of 80, Raila Odinga passed away in Kochi, Kerala, India,
+                                from cardiac arrest while receiving medical treatment. His passing marks the end of an
+                                era, but his legacy as "Baba," a tireless advocate for democracy, human rights, and
+                                governance reform, lives on forever.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Closing Card -->
+        <section class="closing-card" id="closingCard" style="display: none;">
+            <div class="flag-motif"></div>
+            <div class="closing-text">
+                <p>Mashujaa are forged in struggle.</p>
+                <h2>Raila Amolo Odinga</h2>
+                <p>— a light that continues to shine.</p>
+            </div>
+            <button class="download-btn" id="downloadBtn">Download Tribute (zip)</button>
+        </section>
+    </main>
+
+    <!-- Skip Navigation for Accessibility -->
+    <nav class="skip-nav" aria-label="Skip navigation">
+        <button class="skip-btn" id="skipToPhotos">Skip to photos</button>
+        <button class="skip-btn" id="skipToHeroes">Skip to tribute</button>
+
+    </nav>
+
+    <!-- Fallback for No JavaScript -->
+    <noscript>
+        <div class="no-js-fallback">
+            <h1>Memorial Tribute - Raila Amolo Odinga</h1>
+            <p>I had many heroes lined up</p>
+            <p>But one of mine passed today</p>
+            <p>Tonight we shine for him.</p>
+            <div class="static-photos">
+                <img src="images/1.jpeg" alt="Memorial photo 1" style="max-width: 100%; margin: 1rem 0;">
+                <img src="images/3.jpeg" alt="Memorial photo 2" style="max-width: 100%; margin: 1rem 0;">
+                <img src="images/Untitled.jpeg" alt="Memorial photo 3" style="max-width: 100%; margin: 1rem 0;">
+            </div>
+            <p>Mashujaa are forged in struggle. Raila Amolo Odinga — a light that continues to shine.</p>
+        </div>
+    </noscript>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

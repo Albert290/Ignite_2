@@ -500,15 +500,8 @@ body {
     padding: 2rem;
     background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-red) 100%);
 }
+ 
 
-.flag-motif {
-    width: 100px;
-    height: 60px;
-    background: linear-gradient(to bottom, #000 33%, #ff0000 33%, #ff0000 66%, #00ff00 66%);
-    border: 2px solid var(--color-gold);
-    margin-bottom: 2rem;
-    border-radius: 4px;
-}
 
 .closing-text {
     max-width: 600px;
